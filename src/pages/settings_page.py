@@ -9,9 +9,10 @@ from core import settings_store
 
 
 class SettingsPage(QScrollArea):
-    def __init__(self):
+    def __init__(self, on_saved=None):
         super().__init__()
         self.setWidgetResizable(True)
+        self.on_saved = on_saved
         self.data = settings_store.load()
         w = QWidget(); v = QVBoxLayout(w); v.setContentsMargins(28, 24, 28, 24); v.setSpacing(18)
         self.fields = {}
@@ -61,6 +62,8 @@ class SettingsPage(QScrollArea):
             self.data[key] = e.text()
         try:
             p = settings_store.save(self.data)
+            if self.on_saved:
+                self.on_saved(dict(self.data))
             QMessageBox.information(self, "تم", f"تم حفظ الإعدادات بنجاح.\n{p}")
         except Exception as ex:
             QMessageBox.critical(self, "خطأ", f"تعذّر حفظ الإعدادات:\n{ex}")

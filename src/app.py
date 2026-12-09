@@ -46,7 +46,7 @@ class Sidebar(QFrame):
 
 
 class Header(QFrame):
-    def __init__(self):
+    def __init__(self, university=""):
         super().__init__()
         self.setObjectName("Header"); self.setFixedHeight(84)
         h = QHBoxLayout(self); h.setContentsMargins(28, 14, 28, 14)
@@ -55,13 +55,19 @@ class Header(QFrame):
         self.sub = QLabel("لوحة نظرة عامة"); self.sub.setObjectName("PageSub")
         box.addWidget(self.title); box.addWidget(self.sub)
         h.addLayout(box); h.addStretch(1)
-        chip = QLabel("  جامعة بغداد  "); chip.setStyleSheet(
+        self.chip = QLabel(); self.chip.setStyleSheet(
             f"background:{theme.PRIMARY_LT}; color:{theme.PRIMARY_DARK};"
             "border-radius:12px; padding:8px 14px; font-weight:700;")
-        h.addWidget(chip)
+        self.set_university(university)
+        h.addWidget(self.chip)
 
     def set(self, t, s):
         self.title.setText(t); self.sub.setText(s)
+
+    def set_university(self, name):
+        name = (name or "").strip()
+        self.chip.setText(f"  {name}  " if name else "")
+        self.chip.setVisible(bool(name))
 
 
 def scroll_page(widget):
@@ -205,12 +211,14 @@ class MainWindow(QMainWindow):
         h = QHBoxLayout(root); h.setContentsMargins(0, 0, 0, 0); h.setSpacing(0)
         self.sidebar = Sidebar(self.navigate)
         content = QWidget(); cv = QVBoxLayout(content); cv.setContentsMargins(0, 0, 0, 0); cv.setSpacing(0)
-        self.header = Header()
+        from core import settings_store
+        _s = settings_store.load()
+        self.header = Header(university=_s.get("university_ar") or _s.get("university_en", ""))
         self.stack = QStackedWidget()
         from pages.settings_page import SettingsPage
         from pages.generator_page import GeneratorPage
         from pages.grading_page import GradingPage
-        self.settings_page = SettingsPage()
+        self.settings_page = SettingsPage(on_saved=self._on_settings_saved)
         pages = {"home": page_home(),
                  "generator": GeneratorPage(settings_provider=self.settings_page.current),
                  "grading": GradingPage(),
@@ -221,6 +229,9 @@ class MainWindow(QMainWindow):
             self.keys.append(key)
         cv.addWidget(self.header); cv.addWidget(self.stack, 1)
         h.addWidget(self.sidebar); h.addWidget(content, 1)  # sidebar on the right (RTL: first = rightmost)
+
+    def _on_settings_saved(self, data):
+        self.header.set_university(data.get("university_ar") or data.get("university_en", ""))
 
     def navigate(self, idx):
         self.stack.setCurrentIndex(idx)
