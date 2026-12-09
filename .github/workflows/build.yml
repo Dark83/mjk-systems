@@ -26,10 +26,12 @@ jobs:
         run: >
           pyinstaller --noconfirm --clean --onefile --windowed
           --name "AH_System"
+          --add-data "src/assets;assets"
           --collect-all PyQt5
           --collect-all matplotlib
           --collect-all fitz
           --collect-submodules pandas
+          --collect-submodules openpyxl
           src/main.py
 
       - name: Upload artifact

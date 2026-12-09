@@ -5,8 +5,9 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt pyinstaller
 echo Building AH_System.exe ...
 pyinstaller --noconfirm --clean --onefile --windowed --name "AH_System" ^
+  --add-data "src\assets;assets" ^
   --collect-all PyQt5 --collect-all matplotlib --collect-all fitz ^
-  --collect-submodules pandas src\main.py
+  --collect-submodules pandas --collect-submodules openpyxl src\main.py
 echo.
 echo Done. Find your exe in:  dist\AH_System.exe
 pause
