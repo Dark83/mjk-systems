@@ -92,6 +92,28 @@ def generate(path, *, settings=None, title="Exam", subject="",
     c.setFont("Helvetica", 9)
     c.drawCentredString(w / 2, top - 19 * mm, f"Grade out of: {grade_out_of}")
 
+    # ---- Student info block (handwritten) in the top-left area ----
+    try:
+        from core import fonts as _fonts
+        af = _fonts.register()
+    except Exception:
+        af = "Helvetica"
+    info_top = top - 30 * mm + 6 * mm
+    R = m + 110 * mm                     # right edge: Arabic label anchored here (left of ID grid)
+    line_end = R - 22 * mm               # writing line stops just left of the label
+    line_start = m + 4 * mm              # left end of the writing line
+    fields_ar = [("الاسم", "Name"), ("الكلية", "College"),
+                 ("القسم", "Department"), ("المادة", "Subject"),
+                 ("التاريخ", "Date")]
+    c.setStrokeColorRGB(0.35, 0.35, 0.35)
+    c.setLineWidth(0.7)
+    for i, (lab_ar, lab_en) in enumerate(fields_ar):
+        y = info_top - i * 9 * mm
+        c.setFillColorRGB(0, 0, 0)
+        c.setFont(af, 11)
+        c.drawRightString(R, y, ar(f": {lab_ar}"))
+        c.line(line_start, y - 1 * mm, line_end, y - 1 * mm)
+
     # ---- Student ID grid ----
     id_x0 = w - m - FIDUCIAL - 6 * mm - id_digits * 9 * mm
     id_y0 = top - 30 * mm
