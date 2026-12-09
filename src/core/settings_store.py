@@ -12,7 +12,7 @@ DEFAULTS = {
 
 
 def _path():
-    base = os.path.join(os.path.expanduser("~"), "AH System Files")
+    base = os.path.join(os.path.expanduser("~"), "MJK Systems Files")
     try:
         os.makedirs(base, exist_ok=True)
     except Exception:

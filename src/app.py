@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""AH System v2 — main application shell (modern RTL UI)."""
+"""MJK Systems v2 — main application shell (modern RTL UI)."""
 import sys
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QFrame, QLabel,
                              QHBoxLayout, QVBoxLayout, QGridLayout, QPushButton,
@@ -28,7 +28,7 @@ class Sidebar(QFrame):
         self.setObjectName("Sidebar")
         self.setFixedWidth(240)
         v = QVBoxLayout(self); v.setContentsMargins(14, 20, 14, 14); v.setSpacing(6)
-        brand = QLabel("AH System"); brand.setObjectName("Brand")
+        brand = QLabel("MJK Systems"); brand.setObjectName("Brand")
         sub = QLabel("نظام التصحيح وإدارة الامتحانات"); sub.setObjectName("BrandSub")
         sub.setWordWrap(True)
         v.addWidget(brand); v.addWidget(sub)
@@ -199,7 +199,7 @@ SUBTITLES = {
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("AH System v2")
+        self.setWindowTitle("MJK Systems v2")
         self.resize(1200, 760)
         root = QWidget(); root.setObjectName("Root"); self.setCentralWidget(root)
         h = QHBoxLayout(root); h.setContentsMargins(0, 0, 0, 0); h.setSpacing(0)

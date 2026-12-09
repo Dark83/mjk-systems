@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Reusable styled widgets for AH System v2."""
+"""Reusable styled widgets for MJK Systems v2."""
 from PyQt5.QtWidgets import (QFrame, QLabel, QVBoxLayout, QHBoxLayout, QPushButton,
                              QLineEdit, QComboBox, QSpinBox, QWidget, QGraphicsDropShadowEffect)
 from PyQt5.QtCore import Qt

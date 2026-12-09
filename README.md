@@ -1,4 +1,4 @@
-# AH System v2
+# MJK Systems v2
 
 نظام تصحيح أوراق الامتحانات بنظام الفقاعات (OMR) وإدارة الامتحانات — إعادة بناء محدّثة بواجهة عصرية.
 
@@ -12,7 +12,7 @@ python src/main.py
 
 ## بناء ملف exe على ويندوز / Build the Windows exe
 - **تلقائياً**: كل دفع إلى الفرع `main` يبني الـ exe عبر GitHub Actions. حمّله من تبويب Actions ← آخر تشغيل ← Artifacts.
-- **يدوياً**: شغّل `build_windows.bat` على جهاز ويندوز، وستجد الملف في `dist\AH_System.exe`.
+- **يدوياً**: شغّل `build_windows.bat` على جهاز ويندوز، وستجد الملف في `dist\MJK_Systems.exe`.
 
 ## الميزات / Features
 - مولّد نماذج OMR (2/3/4/5 خيارات + صح/خطأ + وضع هجين مقالي)

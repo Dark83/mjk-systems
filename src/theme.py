@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Visual theme for AH System v2 — modern, clean, RTL-friendly."""
+"""Visual theme for MJK Systems v2 — modern, clean, RTL-friendly."""
 
 # ---- Color palette (light) ----
 PRIMARY       = "#2563EB"   # blue-600
