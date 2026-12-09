@@ -207,8 +207,14 @@ class MainWindow(QMainWindow):
         content = QWidget(); cv = QVBoxLayout(content); cv.setContentsMargins(0, 0, 0, 0); cv.setSpacing(0)
         self.header = Header()
         self.stack = QStackedWidget()
-        pages = {"home": page_home(), "generator": page_generator(), "grading": page_grading(),
-                 "settings": page_settings()}
+        from pages.settings_page import SettingsPage
+        from pages.generator_page import GeneratorPage
+        from pages.grading_page import GradingPage
+        self.settings_page = SettingsPage()
+        pages = {"home": page_home(),
+                 "generator": GeneratorPage(settings_provider=self.settings_page.current),
+                 "grading": GradingPage(),
+                 "settings": self.settings_page}
         self.keys = []
         for key, label in NAV:
             self.stack.addWidget(pages.get(key) or placeholder(label))
